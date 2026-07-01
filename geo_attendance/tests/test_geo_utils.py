@@ -6,9 +6,9 @@ import frappe
 from frappe.utils import nowdate
 
 from geo_attendance.api.geo_utils import (
+    get_employee_geo_fences,
     haversine_distance,
     validate_location_against_fences,
-    get_employee_geo_fences,
 )
 
 
@@ -60,9 +60,7 @@ class TestGeoFenceValidation(unittest.TestCase):
     def _cleanup(self):
         frappe.db.delete("Employee Geo Assignment", {"employee": "__test_emp_geo__"})
         frappe.db.delete("Geo Fence", {"geo_fence_name": "__test_fence__"})
-        for emp_name in frappe.db.get_all(
-            "Employee", {"employee_name": "__Test Geo Emp__"}, pluck="name"
-        ):
+        for emp_name in frappe.db.get_all("Employee", {"employee_name": "__Test Geo Emp__"}, pluck="name"):
             frappe.db.delete("Employee", {"name": emp_name})
         frappe.db.commit()
 
@@ -84,9 +82,7 @@ class TestGeoFenceValidation(unittest.TestCase):
             emp.insert(ignore_permissions=True)
             self.employee = emp.name
         else:
-            self.employee = frappe.db.get_value(
-                "Employee", {"employee_name": "__Test Geo Emp__"}, "name"
-            )
+            self.employee = frappe.db.get_value("Employee", {"employee_name": "__Test Geo Emp__"}, "name")
 
         # Create a Geo Fence centred on (0, 0) with 100 m radius
         fence = frappe.get_doc(

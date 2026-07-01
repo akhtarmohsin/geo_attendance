@@ -37,7 +37,5 @@ class GeoFence(Document):
         )
         if assignments:
             frappe.throw(
-                _(
-                    "Cannot delete Geo Fence {0} because it has active employee assignments."
-                ).format(self.name)
+                _("Cannot delete Geo Fence {0} because it has active employee assignments.").format(self.name)
             )

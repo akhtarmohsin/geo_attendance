@@ -15,18 +15,14 @@ class EmployeeGeoAssignment(Document):
         self._fetch_employee_details()
 
     def _validate_dates(self):
-        if self.effective_to and getdate(self.effective_from) > getdate(
-            self.effective_to
-        ):
+        if self.effective_to and getdate(self.effective_from) > getdate(self.effective_to):
             frappe.throw(_("Effective From cannot be after Effective To."))
 
     def _validate_geo_fence_active(self):
         fence = frappe.db.get_value("Geo Fence", self.geo_fence, "active")
         if not fence:
             frappe.throw(
-                _(
-                    "Geo Fence {0} is not active. Please activate it before assigning."
-                ).format(self.geo_fence)
+                _("Geo Fence {0} is not active. Please activate it before assigning.").format(self.geo_fence)
             )
 
     def _fetch_employee_details(self):
