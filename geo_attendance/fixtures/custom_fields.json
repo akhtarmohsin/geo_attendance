@@ -1,0 +1,124 @@
+[
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_section",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Geo Attendance",
+    "fieldname": "geo_section",
+    "fieldtype": "Section Break",
+    "insert_after": "device_id"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_col_break1",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "fieldname": "geo_col_break1",
+    "fieldtype": "Column Break",
+    "insert_after": "longitude"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-gps_accuracy",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "GPS Accuracy (meters)",
+    "fieldname": "gps_accuracy",
+    "fieldtype": "Float",
+    "precision": "2",
+    "insert_after": "geo_col_break1"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_fence",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Geo Fence",
+    "fieldname": "geo_fence",
+    "fieldtype": "Link",
+    "options": "Geo Fence",
+    "insert_after": "gps_accuracy"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_section2",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "fieldname": "geo_section2",
+    "fieldtype": "Section Break",
+    "insert_after": "geo_fence"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-distance_from_fence",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Distance from Fence (m)",
+    "fieldname": "distance_from_fence",
+    "fieldtype": "Float",
+    "precision": "2",
+    "insert_after": "geo_section2"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_validation_status",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Geo Validation Status",
+    "fieldname": "geo_validation_status",
+    "fieldtype": "Select",
+    "options": "\nPending\nSuccess\nFailed\nBypassed\nError",
+    "insert_after": "distance_from_fence",
+    "in_list_view": 1
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_col_break2",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "fieldname": "geo_col_break2",
+    "fieldtype": "Column Break",
+    "insert_after": "geo_validation_status"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-geo_validation_message",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Geo Validation Message",
+    "fieldname": "geo_validation_message",
+    "fieldtype": "Small Text",
+    "insert_after": "geo_col_break2"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-browser",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Browser",
+    "fieldname": "browser",
+    "fieldtype": "Data",
+    "insert_after": "geo_validation_message"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-ip_address",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "IP Address",
+    "fieldname": "ip_address",
+    "fieldtype": "Data",
+    "insert_after": "browser"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Employee Checkin-map_snapshot_url",
+    "dt": "Employee Checkin",
+    "module": "Geo Attendance",
+    "label": "Map Snapshot URL",
+    "fieldname": "map_snapshot_url",
+    "fieldtype": "Data",
+    "insert_after": "ip_address"
+  }
+]

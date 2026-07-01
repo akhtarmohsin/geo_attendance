@@ -1,0 +1,1 @@
+geo_attendance.patches.v1_0.add_geo_fields_to_checkin

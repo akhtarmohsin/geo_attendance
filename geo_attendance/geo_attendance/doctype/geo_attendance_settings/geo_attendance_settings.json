@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enable_geo_attendance",
+  "col_break_main",
+  "map_provider",
+  "section_gps",
+  "default_radius",
+  "gps_accuracy_threshold",
+  "col_break_gps",
+  "retry_count",
+  "gps_timeout",
+  "section_flags",
+  "enable_browser_gps",
+  "enable_mobile_gps",
+  "col_break_flags",
+  "allow_mock_location",
+  "allow_offline_attendance",
+  "section_remote",
+  "allow_wfh_bypass",
+  "allow_on_duty_bypass",
+  "col_break_remote",
+  "allow_field_employee_bypass",
+  "section_holidays",
+  "ignore_on_holidays",
+  "ignore_on_weekly_off",
+  "section_notifications",
+  "enable_email_alerts",
+  "email_alert_recipients",
+  "col_break_notif",
+  "enable_auto_attendance",
+  "enable_audit_log",
+  "section_maps",
+  "google_maps_api_key",
+  "leaflet_tile_url"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enable_geo_attendance",
+   "fieldtype": "Check",
+   "label": "Enable Geo Attendance"
+  },
+  {
+   "fieldname": "col_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "OpenStreetMap",
+   "fieldname": "map_provider",
+   "fieldtype": "Select",
+   "label": "Map Provider",
+   "options": "OpenStreetMap\nGoogle Maps"
+  },
+  {
+   "fieldname": "section_gps",
+   "fieldtype": "Section Break",
+   "label": "GPS Settings"
+  },
+  {
+   "default": "100",
+   "fieldname": "default_radius",
+   "fieldtype": "Int",
+   "label": "Default Radius (meters)"
+  },
+  {
+   "default": "100",
+   "description": "Maximum acceptable GPS accuracy value in meters. Readings worse than this will be rejected.",
+   "fieldname": "gps_accuracy_threshold",
+   "fieldtype": "Int",
+   "label": "GPS Accuracy Threshold (meters)"
+  },
+  {
+   "fieldname": "col_break_gps",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "retry_count",
+   "fieldtype": "Int",
+   "label": "GPS Retry Count"
+  },
+  {
+   "default": "15000",
+   "description": "GPS timeout in milliseconds",
+   "fieldname": "gps_timeout",
+   "fieldtype": "Int",
+   "label": "GPS Timeout (ms)"
+  },
+  {
+   "fieldname": "section_flags",
+   "fieldtype": "Section Break",
+   "label": "Feature Flags"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_browser_gps",
+   "fieldtype": "Check",
+   "label": "Enable Browser GPS"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_mobile_gps",
+   "fieldtype": "Check",
+   "label": "Enable Mobile GPS"
+  },
+  {
+   "fieldname": "col_break_flags",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "If enabled, mock/spoofed locations will be permitted (not recommended for production)",
+   "fieldname": "allow_mock_location",
+   "fieldtype": "Check",
+   "label": "Allow Mock Location"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_offline_attendance",
+   "fieldtype": "Check",
+   "label": "Allow Offline Attendance"
+  },
+  {
+   "fieldname": "section_remote",
+   "fieldtype": "Section Break",
+   "label": "Remote Work Bypass"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_wfh_bypass",
+   "fieldtype": "Check",
+   "label": "Bypass for Approved Work From Home"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_on_duty_bypass",
+   "fieldtype": "Check",
+   "label": "Bypass for On Duty Requests"
+  },
+  {
+   "fieldname": "col_break_remote",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_field_employee_bypass",
+   "fieldtype": "Check",
+   "label": "Bypass for Field Employees"
+  },
+  {
+   "fieldname": "section_holidays",
+   "fieldtype": "Section Break",
+   "label": "Holiday / Off-Day Handling"
+  },
+  {
+   "default": "1",
+   "fieldname": "ignore_on_holidays",
+   "fieldtype": "Check",
+   "label": "Ignore Validation on Holidays"
+  },
+  {
+   "default": "1",
+   "fieldname": "ignore_on_weekly_off",
+   "fieldtype": "Check",
+   "label": "Ignore Validation on Weekly Offs"
+  },
+  {
+   "fieldname": "section_notifications",
+   "fieldtype": "Section Break",
+   "label": "Notifications & Logging"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_email_alerts",
+   "fieldtype": "Check",
+   "label": "Enable Email Alerts"
+  },
+  {
+   "depends_on": "enable_email_alerts",
+   "fieldname": "email_alert_recipients",
+   "fieldtype": "Small Text",
+   "label": "Email Alert Recipients",
+   "description": "Comma-separated list of email addresses"
+  },
+  {
+   "fieldname": "col_break_notif",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_auto_attendance",
+   "fieldtype": "Check",
+   "label": "Enable Auto Attendance"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_audit_log",
+   "fieldtype": "Check",
+   "label": "Enable Audit Log"
+  },
+  {
+   "fieldname": "section_maps",
+   "fieldtype": "Section Break",
+   "label": "Map API Keys"
+  },
+  {
+   "depends_on": "eval:doc.map_provider == 'Google Maps'",
+   "fieldname": "google_maps_api_key",
+   "fieldtype": "Password",
+   "label": "Google Maps API Key"
+  },
+  {
+   "default": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "depends_on": "eval:doc.map_provider == 'OpenStreetMap'",
+   "fieldname": "leaflet_tile_url",
+   "fieldtype": "Data",
+   "label": "Leaflet Tile URL"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Geo Attendance",
+ "name": "Geo Attendance Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Geo Attendance Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

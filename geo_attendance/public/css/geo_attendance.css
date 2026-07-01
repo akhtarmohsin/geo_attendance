@@ -1,0 +1,45 @@
+/* ── Geo Attendance App Styles ──────────────────────────────────────── */
+
+/* Fence centre icon used on Leaflet maps */
+.geo-fence-centre-icon {
+	font-size: 20px;
+	background: transparent;
+	border: none;
+}
+
+/* Dashboard card */
+.geo-dashboard-card {
+	border-radius: 8px;
+	padding: 16px 20px;
+	background: var(--card-bg);
+	box-shadow: var(--card-shadow);
+	margin-bottom: 16px;
+}
+
+.geo-dashboard-card .stat-value {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--text-color);
+}
+
+.geo-dashboard-card .stat-label {
+	font-size: 0.8rem;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.geo-stat-success .stat-value { color: #27ae60; }
+.geo-stat-failed .stat-value  { color: #e74c3c; }
+.geo-stat-warning .stat-value { color: #f39c12; }
+
+/* Live map container */
+#geo-live-map, #geo-fence-map {
+	border-radius: 6px;
+	border: 1px solid var(--border-color);
+}
+
+/* Validation badge colours on list views */
+[data-label="Success"] { color: #27ae60; font-weight: 600; }
+[data-label="Failed"]  { color: #e74c3c; font-weight: 600; }
+[data-label="Bypassed"]{ color: #f39c12; font-weight: 600; }

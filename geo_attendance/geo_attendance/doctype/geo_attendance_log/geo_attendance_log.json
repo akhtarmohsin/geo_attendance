@@ -1,0 +1,227 @@
+{
+ "actions": [],
+ "autoname": "GAL-.YYYY.-.####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "col_break_1",
+  "log_type",
+  "validation_status",
+  "section_location",
+  "latitude",
+  "longitude",
+  "col_break_loc",
+  "accuracy",
+  "distance_from_fence",
+  "section_fence",
+  "geo_fence",
+  "fence_latitude",
+  "col_break_fence",
+  "fence_longitude",
+  "fence_radius",
+  "section_device",
+  "device_type",
+  "browser",
+  "col_break_device",
+  "ip_address",
+  "device_id",
+  "section_meta",
+  "checkin_ref",
+  "timestamp",
+  "col_break_meta",
+  "validation_message",
+  "user"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "log_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Log Type",
+   "options": "IN\nOUT\nManual"
+  },
+  {
+   "fieldname": "validation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Validation Status",
+   "options": "Pending\nSuccess\nFailed\nBypassed\nError",
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_location",
+   "fieldtype": "Section Break",
+   "label": "GPS Coordinates"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "8"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "8"
+  },
+  {
+   "fieldname": "col_break_loc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accuracy",
+   "fieldtype": "Float",
+   "label": "GPS Accuracy (meters)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "distance_from_fence",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Distance from Fence (meters)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_fence",
+   "fieldtype": "Section Break",
+   "label": "Geo Fence Reference"
+  },
+  {
+   "fieldname": "geo_fence",
+   "fieldtype": "Link",
+   "label": "Geo Fence",
+   "options": "Geo Fence"
+  },
+  {
+   "fieldname": "fence_latitude",
+   "fieldtype": "Float",
+   "label": "Fence Latitude (snapshot)",
+   "precision": "8"
+  },
+  {
+   "fieldname": "col_break_fence",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fence_longitude",
+   "fieldtype": "Float",
+   "label": "Fence Longitude (snapshot)",
+   "precision": "8"
+  },
+  {
+   "fieldname": "fence_radius",
+   "fieldtype": "Int",
+   "label": "Fence Radius (snapshot, meters)"
+  },
+  {
+   "fieldname": "section_device",
+   "fieldtype": "Section Break",
+   "label": "Device Information"
+  },
+  {
+   "fieldname": "device_type",
+   "fieldtype": "Data",
+   "label": "Device Type"
+  },
+  {
+   "fieldname": "browser",
+   "fieldtype": "Data",
+   "label": "Browser"
+  },
+  {
+   "fieldname": "col_break_device",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "IP Address"
+  },
+  {
+   "fieldname": "device_id",
+   "fieldtype": "Data",
+   "label": "Device ID"
+  },
+  {
+   "fieldname": "section_meta",
+   "fieldtype": "Section Break",
+   "label": "Metadata"
+  },
+  {
+   "fieldname": "checkin_ref",
+   "fieldtype": "Link",
+   "label": "Employee Checkin",
+   "options": "Employee Checkin"
+  },
+  {
+   "fieldname": "timestamp",
+   "fieldtype": "Datetime",
+   "label": "Timestamp",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "validation_message",
+   "fieldtype": "Small Text",
+   "label": "Validation Message"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User"
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Geo Attendance",
+ "name": "Geo Attendance Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Geo Attendance Manager"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "timestamp",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

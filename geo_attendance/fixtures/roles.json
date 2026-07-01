@@ -1,0 +1,18 @@
+[
+  {
+    "doctype": "Role",
+    "name": "Geo Attendance Manager",
+    "role_name": "Geo Attendance Manager",
+    "desk_access": 1,
+    "two_factor_auth": 0,
+    "restrict_to_domain": ""
+  },
+  {
+    "doctype": "Role",
+    "name": "Geo Attendance User",
+    "role_name": "Geo Attendance User",
+    "desk_access": 1,
+    "two_factor_auth": 0,
+    "restrict_to_domain": ""
+  }
+]

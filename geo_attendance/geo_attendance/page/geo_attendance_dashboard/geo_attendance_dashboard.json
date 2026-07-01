@@ -1,0 +1,14 @@
+{
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "Page",
+ "module": "Geo Attendance",
+ "name": "geo-attendance-dashboard",
+ "page_name": "geo-attendance-dashboard",
+ "roles": [
+  {"role": "Geo Attendance Manager"},
+  {"role": "HR Manager"},
+  {"role": "System Manager"}
+ ],
+ "standard": "Yes",
+ "title": "Geo Attendance Dashboard"
+}

@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:geo_fence_name",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "geo_fence_name",
+  "company",
+  "col_break_1",
+  "active",
+  "section_location",
+  "branch",
+  "department",
+  "col_break_2",
+  "address",
+  "section_coordinates",
+  "latitude",
+  "longitude",
+  "col_break_3",
+  "radius",
+  "accuracy_threshold",
+  "section_map",
+  "map_preview",
+  "section_options",
+  "allow_multiple_employees",
+  "col_break_options",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "geo_fence_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Geo Fence Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_location",
+   "fieldtype": "Section Break",
+   "label": "Location Details"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "section_coordinates",
+   "fieldtype": "Section Break",
+   "label": "Geo Coordinates"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Latitude",
+   "precision": "8",
+   "reqd": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Longitude",
+   "precision": "8",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "100",
+   "description": "Radius in meters within which check-in is allowed",
+   "fieldname": "radius",
+   "fieldtype": "Int",
+   "label": "Radius (meters)",
+   "reqd": 1
+  },
+  {
+   "default": "50",
+   "description": "Minimum GPS accuracy required (meters). Higher value = more lenient.",
+   "fieldname": "accuracy_threshold",
+   "fieldtype": "Int",
+   "label": "GPS Accuracy Threshold (meters)"
+  },
+  {
+   "fieldname": "section_map",
+   "fieldtype": "Section Break",
+   "label": "Map Preview"
+  },
+  {
+   "fieldname": "map_preview",
+   "fieldtype": "HTML",
+   "label": "Map Preview",
+   "options": "<div id=\"geo-fence-map\" style=\"height:450px;width:100%;border-radius:6px;\"></div>"
+  },
+  {
+   "fieldname": "section_options",
+   "fieldtype": "Section Break",
+   "label": "Options"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_multiple_employees",
+   "fieldtype": "Check",
+   "label": "Allow Multiple Employees"
+  },
+  {
+   "fieldname": "col_break_options",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Geo Attendance",
+ "name": "Geo Fence",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Geo Attendance Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Geo Attendance User"
+  }
+ ],
+ "search_fields": "company,branch,department",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
