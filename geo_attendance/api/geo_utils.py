@@ -9,7 +9,6 @@ from typing import Optional
 import frappe
 from frappe.utils import nowdate
 
-
 EARTH_RADIUS_METERS = 6_371_000  # mean Earth radius
 
 
@@ -29,10 +28,7 @@ def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> fl
     dphi = math.radians(lat2 - lat1)
     dlambda = math.radians(lon2 - lon1)
 
-    a = (
-        math.sin(dphi / 2) ** 2
-        + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2) ** 2
-    )
+    a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2) ** 2
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     return EARTH_RADIUS_METERS * c
 
@@ -47,7 +43,7 @@ def get_settings() -> "frappe.Document":
     return settings
 
 
-def get_employee_geo_fences(employee: str, date: Optional[str] = None) -> list[dict]:
+def get_employee_geo_fences(employee: str, date: str | None = None) -> list[dict]:
     """
     Return all active Geo Fences assigned to an employee on *date* (today if None).
     Sorted by priority ascending (lower = higher priority).
@@ -93,7 +89,7 @@ def validate_location_against_fences(
     latitude: float,
     longitude: float,
     accuracy: float,
-    date: Optional[str] = None,
+    date: str | None = None,
 ) -> dict:
     """
     Validate an employee's GPS location against their assigned Geo Fences.
@@ -132,9 +128,7 @@ def validate_location_against_fences(
     closest_distance = float("inf")
 
     for fence in fences:
-        distance = haversine_distance(
-            latitude, longitude, fence["latitude"], fence["longitude"]
-        )
+        distance = haversine_distance(latitude, longitude, fence["latitude"], fence["longitude"])
         if distance < closest_distance:
             closest_distance = distance
             closest_fence = fence
@@ -156,7 +150,7 @@ def validate_location_against_fences(
     )
 
 
-def is_remote_work_day(employee: str, date: Optional[str] = None) -> tuple[bool, str]:
+def is_remote_work_day(employee: str, date: str | None = None) -> tuple[bool, str]:
     """
     Check whether the employee has an approved remote-work arrangement for *date*.
     Returns (bypass: bool, reason: str).
@@ -204,7 +198,7 @@ def is_remote_work_day(employee: str, date: Optional[str] = None) -> tuple[bool,
     return False, ""
 
 
-def is_holiday_or_off(employee: str, date: Optional[str] = None) -> tuple[bool, str]:
+def is_holiday_or_off(employee: str, date: str | None = None) -> tuple[bool, str]:
     """Return (True, reason) if *date* is a holiday or weekly off for employee."""
     date = date or nowdate()
     settings = get_settings()

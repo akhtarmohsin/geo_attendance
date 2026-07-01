@@ -6,7 +6,6 @@ Creates roles, default settings, and custom fields.
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-
 ROLES = [
     {
         "doctype": "Role",
@@ -145,13 +144,9 @@ def _remove_custom_fields():
     # Only remove fields we added (not latitude/longitude which belong to HRMS)
     _skip = {"latitude", "longitude"}
     for fieldname in [
-        f["fieldname"]
-        for f in CUSTOM_FIELDS.get("Employee Checkin", [])
-        if f["fieldname"] not in _skip
+        f["fieldname"] for f in CUSTOM_FIELDS.get("Employee Checkin", []) if f["fieldname"] not in _skip
     ]:
-        cf = frappe.db.get_value(
-            "Custom Field", {"dt": "Employee Checkin", "fieldname": fieldname}
-        )
+        cf = frappe.db.get_value("Custom Field", {"dt": "Employee Checkin", "fieldname": fieldname})
         if cf:
             frappe.delete_doc("Custom Field", cf, ignore_permissions=True)
 

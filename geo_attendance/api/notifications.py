@@ -11,11 +11,7 @@ def send_failed_checkin_alert(checkin_doc: dict, log_name: str):
     if not settings.enable_email_alerts:
         return
 
-    recipients = [
-        r.strip()
-        for r in (settings.email_alert_recipients or "").split(",")
-        if r.strip()
-    ]
+    recipients = [r.strip() for r in (settings.email_alert_recipients or "").split(",") if r.strip()]
     if not recipients:
         return
 
@@ -58,11 +54,7 @@ def send_daily_attendance_summary():
     if not settings.enable_email_alerts:
         return
 
-    recipients = [
-        r.strip()
-        for r in (settings.email_alert_recipients or "").split(",")
-        if r.strip()
-    ]
+    recipients = [r.strip() for r in (settings.email_alert_recipients or "").split(",") if r.strip()]
     if not recipients:
         return
 

@@ -16,7 +16,6 @@ from geo_attendance.api.geo_utils import (
     validate_location_against_fences,
 )
 
-
 # ---------------------------------------------------------------------------
 # Frappe doc_event hooks
 # ---------------------------------------------------------------------------
@@ -142,16 +141,12 @@ def log_checkin_audit(doc, method=None):
 
 
 @frappe.whitelist()
-def validate_attendance(
-    employee: str, latitude: float, longitude: float, accuracy: float = 0
-) -> dict:
+def validate_attendance(employee: str, latitude: float, longitude: float, accuracy: float = 0) -> dict:
     """
     REST endpoint to validate attendance without creating a checkin.
     Useful for the mobile app pre-check before the user taps 'Check In'.
     """
-    frappe.only_for(
-        ["Geo Attendance Manager", "Geo Attendance User", "HR Manager", "Employee"]
-    )
+    frappe.only_for(["Geo Attendance Manager", "Geo Attendance User", "HR Manager", "Employee"])
 
     return validate_location_against_fences(
         employee=employee,
@@ -177,16 +172,14 @@ def checkin_with_geo(
     latitude: float,
     longitude: float,
     accuracy: float = 0,
-    device_id: Optional[str] = None,
-    browser: Optional[str] = None,
+    device_id: str | None = None,
+    browser: str | None = None,
 ) -> dict:
     """
     Create an Employee Checkin record with geo-validation.
     Returns the created checkin name or raises on failure.
     """
-    frappe.only_for(
-        ["Geo Attendance Manager", "Geo Attendance User", "HR Manager", "Employee"]
-    )
+    frappe.only_for(["Geo Attendance Manager", "Geo Attendance User", "HR Manager", "Employee"])
 
     doc = frappe.new_doc("Employee Checkin")
     doc.employee = employee
@@ -211,7 +204,7 @@ def checkin_with_geo(
 
 
 @frappe.whitelist()
-def get_attendance_status(employee: str, date: Optional[str] = None) -> dict:
+def get_attendance_status(employee: str, date: str | None = None) -> dict:
     """Return today's check-in status for an employee."""
     date = date or nowdate()
     checkins = frappe.get_all(

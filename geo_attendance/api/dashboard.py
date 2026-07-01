@@ -1,11 +1,13 @@
 """REST APIs for the Geo Attendance admin dashboard."""
 
+from typing import Optional
+
 import frappe
 from frappe.utils import nowdate
 
 
 @frappe.whitelist()
-def get_dashboard_data(date: str = None) -> dict:
+def get_dashboard_data(date: str | None = None) -> dict:
     """Return aggregated stats for the admin dashboard."""
     frappe.only_for(["Geo Attendance Manager", "HR Manager", "System Manager"])
     date = date or nowdate()
@@ -75,7 +77,7 @@ def get_dashboard_data(date: str = None) -> dict:
 
 
 @frappe.whitelist()
-def get_live_checkin_map(date: str = None) -> list:
+def get_live_checkin_map(date: str | None = None) -> list:
     """Return today's check-ins with coordinates for live map display."""
     frappe.only_for(["Geo Attendance Manager", "HR Manager", "System Manager"])
     date = date or nowdate()

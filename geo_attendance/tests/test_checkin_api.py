@@ -1,9 +1,9 @@
 """Integration tests for the checkin API and audit log."""
 
 import unittest
+from unittest.mock import MagicMock, patch
 
 import frappe
-from unittest.mock import patch, MagicMock
 
 
 class TestCheckinAPI(unittest.TestCase):
